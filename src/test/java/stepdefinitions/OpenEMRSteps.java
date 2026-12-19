@@ -35,9 +35,15 @@ public class OpenEMRSteps {
 
     @Then("OpenEMR dashboard should be displayed")
     public void verify_dashboard() {
-        String title = driver.getTitle();
-        if (!title.contains("OpenEMR")) {
-            throw new AssertionError("Dashboard not displayed. Actual title: " + title);
+        // The dashboard is the OpenEMR main screen (/interface/main/…); the demo site's page title is no
+        // longer always "OpenEMR", so the address decides.
+        new org.openqa.selenium.support.ui.WebDriverWait(driver, java.time.Duration.ofSeconds(20)).until(
+                org.openqa.selenium.support.ui.ExpectedConditions.or(
+                        org.openqa.selenium.support.ui.ExpectedConditions.urlContains("/interface/main/"),
+                        org.openqa.selenium.support.ui.ExpectedConditions.titleContains("OpenEMR")));
+        String url = driver.getCurrentUrl();
+        if (url.contains("login.php")) {
+            throw new AssertionError("Dashboard not displayed, still on the login page: " + url + " (title: " + driver.getTitle() + ")");
         }
     }
 }

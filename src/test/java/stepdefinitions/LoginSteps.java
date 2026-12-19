@@ -51,6 +51,13 @@ public class LoginSteps {
 
     @Then("user should see dashboard page")
     public void verify_dashboard() {
-        wait.until(ExpectedConditions.titleContains("OpenEMR"));
+        // The dashboard is the OpenEMR main screen (/interface/main/…). The demo site's page title is no
+        // longer always "OpenEMR", so the address is checked too; a failed login stays on login.php.
+        wait.until(ExpectedConditions.or(
+                ExpectedConditions.urlContains("/interface/main/"),
+                ExpectedConditions.titleContains("OpenEMR")));
+        if (driver.getCurrentUrl().contains("login.php")) {
+            throw new AssertionError("Still on the login page: " + driver.getCurrentUrl());
+        }
     }
 }

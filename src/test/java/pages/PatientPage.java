@@ -32,11 +32,11 @@ public class PatientPage {
     private By saveButton = By.id("create");
 
     public WebElement getPatientMenu() {
-        return driver.findElement(patientMenu);
+        return menuEntry(driver, "Patient");
     }
 
     public WebElement getNewSearchOption() {
-        return driver.findElement(newSearchOption);
+        return menuEntry(driver, "New/Search");
     }
 
     public void clickPatientMenu() {
@@ -74,5 +74,21 @@ public class PatientPage {
 
     public void clickSave() {
         driver.findElement(saveButton).click();
+    }
+
+    /** Finds a top-menu entry by its text, whatever extra CSS classes the OpenEMR version adds.
+     *  If it is missing, the error lists the menu entries that are there (the demo site changes). */
+    static WebElement menuEntry(WebDriver driver, String text) {
+        By by = By.xpath("//div[contains(concat(' ', normalize-space(@class), ' '), ' menuLabel ') and normalize-space()='" + text + "']");
+        java.util.List<WebElement> found = driver.findElements(by);
+        if (!found.isEmpty()) {
+            return found.get(0);
+        }
+        java.util.List<String> labels = new java.util.ArrayList<>();
+        for (WebElement e : driver.findElements(By.xpath("//div[contains(@class,'menuLabel')]"))) {
+            labels.add(e.getText().trim());
+        }
+        throw new org.openqa.selenium.NoSuchElementException("Menu entry '" + text + "' not found. Menu entries on the page: " + labels
+                + " (url: " + driver.getCurrentUrl() + ", title: " + driver.getTitle() + ")");
     }
 }
