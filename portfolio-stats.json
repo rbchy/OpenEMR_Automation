@@ -1,0 +1,8 @@
+{
+  "name": "OpenEMR_Automation",
+  "tests": 4,
+  "result": "4 / 4",
+  "passed": 4,
+  "skipped": 0,
+  "counted_from": "JUnit reports of the latest green CI run on the default branch"
+}
