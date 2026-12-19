@@ -23,7 +23,7 @@ public class AdminPage {
     );
 
     public WebElement getAdminMenu() {
-        return driver.findElement(adminMenu);
+        return PatientPage.menuEntry(driver, "Admin");
     }
 
     public WebElement getLogoutButton() {
